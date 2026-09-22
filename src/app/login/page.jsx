@@ -34,7 +34,7 @@ function EyeIcon({ passwordVisible }) {
 }
 
 export default function LoginPage() {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -49,7 +49,7 @@ export default function LoginPage() {
       const response = await fetch(`${API_URL}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ email, password }),
       });
 
       if (!response.ok) {
@@ -107,14 +107,14 @@ export default function LoginPage() {
       <form onSubmit={handleSubmit} className="relative z-10 mt-12 flex flex-1 flex-col px-6 pb-10">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <label htmlFor="username" className="text-[16px] leading-[16px] font-normal text-white">
+            <label htmlFor="email" className="text-[16px] leading-[16px] font-normal text-white">
               Usuário
             </label>
             <input
-              id="username"
+              id="email"
               type="text"
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               required
               className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
             />
