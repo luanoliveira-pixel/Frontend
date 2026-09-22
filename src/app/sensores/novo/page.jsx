@@ -1,0 +1,117 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import Sidebar from '../../../components/nav/Sidebar';
+import TopNavBar from '../../../components/nav/TopNavBar';
+import { BackIcon } from '../../../components/icons';
+import { criarSensor, tiposDisponiveis } from '../../../mocks/sensores';
+
+const tipos = tiposDisponiveis();
+
+export default function NovoSensorPage() {
+  const router = useRouter();
+  const [enderecoMac, setEnderecoMac] = useState('');
+  const [tipo, setTipo] = useState(tipos[0]?.valor ?? '');
+  const [descricao, setDescricao] = useState('');
+  const [nivelBateria, setNivelBateria] = useState('100');
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    criarSensor({ enderecoMac, tipo, descricao, nivelBateria });
+    router.push('/sensores');
+  }
+
+  return (
+    <main className="flex min-h-screen w-full bg-[#090909]">
+      <Sidebar />
+
+      <div className="flex flex-1 flex-col">
+        <TopNavBar />
+
+        <div className="flex flex-1 flex-col px-6 py-8 md:items-center md:justify-center">
+          <div className="w-full md:max-w-[400px]">
+            <Link href="/sensores" className="mb-6 flex items-center gap-1 text-[14px] text-white/60">
+              <BackIcon className="h-3.5 w-3.5" />
+              Voltar
+            </Link>
+
+            <h1 className="mb-6 text-[24px] font-medium text-white">Adicionar sensor</h1>
+
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="enderecoMac" className="text-[16px] text-white">
+                  Endereço MAC
+                </label>
+                <input
+                  id="enderecoMac"
+                  type="text"
+                  value={enderecoMac}
+                  onChange={(event) => setEnderecoMac(event.target.value)}
+                  maxLength={12}
+                  placeholder="001A2B3C4D5E"
+                  required
+                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-[#D4F083]"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="tipo" className="text-[16px] text-white">
+                  Tipo
+                </label>
+                <select
+                  id="tipo"
+                  value={tipo}
+                  onChange={(event) => setTipo(event.target.value)}
+                  className="h-12 rounded-[4px] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                >
+                  {tipos.map((opcao) => (
+                    <option key={opcao.valor} value={opcao.valor}>
+                      {opcao.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="descricao" className="text-[16px] text-white">
+                  Descrição
+                </label>
+                <input
+                  id="descricao"
+                  type="text"
+                  value={descricao}
+                  onChange={(event) => setDescricao(event.target.value)}
+                  maxLength={100}
+                  placeholder="Coleira ESP32 com LoRa e GPS integrados"
+                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-[#D4F083]"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="nivelBateria" className="text-[16px] text-white">
+                  Nível de bateria (%)
+                </label>
+                <input
+                  id="nivelBateria"
+                  type="number"
+                  min={0}
+                  max={100}
+                  value={nivelBateria}
+                  onChange={(event) => setNivelBateria(event.target.value)}
+                  required
+                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                />
+              </div>
+
+              <button type="submit" className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E]">
+                Salvar
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
