@@ -1,5 +1,5 @@
 import CowTagIcon from '../CowTagIcon';
-import { idadeEmAnos } from '../../mocks/animais';
+import { idadeEmAnos } from '../../lib/animais';
 
 export default function AnimalCard({ animal, active = false, onClick }) {
   return (

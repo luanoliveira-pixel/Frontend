@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Sidebar from '../../../components/nav/Sidebar';
 import TopNavBar from '../../../components/nav/TopNavBar';
 import { BackIcon } from '../../../components/icons';
-import { criarAnimal } from '../../../mocks/animais';
+import { criarAnimal, vincularPiquete } from '../../../lib/animais';
+import { listarPiquetes } from '../../../lib/piquetes';
 
 export default function NovoAnimalPage() {
   const router = useRouter();
@@ -14,11 +15,31 @@ export default function NovoAnimalPage() {
   const [nome, setNome] = useState('');
   const [raca, setRaca] = useState('');
   const [dataNascimento, setDataNascimento] = useState('');
+  const [piqueteId, setPiqueteId] = useState('');
+  const [piquetes, setPiquetes] = useState([]);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event) {
+  useEffect(() => {
+    listarPiquetes()
+      .then(setPiquetes)
+      .catch(() => setPiquetes([]));
+  }, []);
+
+  async function handleSubmit(event) {
     event.preventDefault();
-    criarAnimal({ brinco, nome, raca, dataNascimento });
-    router.push('/animais');
+    setError('');
+    setLoading(true);
+    try {
+      const animal = await criarAnimal({ brinco, nome, raca, dataNascimento });
+      if (piqueteId) {
+        await vincularPiquete(animal.id, piqueteId);
+      }
+      router.push('/animais');
+    } catch (err) {
+      setError(err.message);
+      setLoading(false);
+    }
   }
 
   return (
@@ -96,8 +117,33 @@ export default function NovoAnimalPage() {
                 />
               </div>
 
-              <button type="submit" className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E]">
-                Salvar
+              <div className="flex flex-col gap-2">
+                <label htmlFor="piquete" className="text-[16px] text-white">
+                  Piquete
+                </label>
+                <select
+                  id="piquete"
+                  value={piqueteId}
+                  onChange={(event) => setPiqueteId(event.target.value)}
+                  className="h-12 rounded-[4px] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                >
+                  <option value="">Sem piquete</option>
+                  {piquetes.map((piquete) => (
+                    <option key={piquete.id} value={piquete.id}>
+                      {piquete.nome}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {error && <p className="text-sm text-red-400">{error}</p>}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
+              >
+                {loading ? 'Salvando...' : 'Salvar'}
               </button>
             </form>
           </div>

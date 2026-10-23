@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Sidebar from '../../../components/nav/Sidebar';
 import TopNavBar from '../../../components/nav/TopNavBar';
 import { BackIcon } from '../../../components/icons';
-import { criarSensor, tiposDisponiveis } from '../../../mocks/sensores';
+import { criarSensor, tiposDisponiveis } from '../../../lib/sensores';
 
 const tipos = tiposDisponiveis();
 
@@ -16,11 +16,20 @@ export default function NovoSensorPage() {
   const [tipo, setTipo] = useState(tipos[0]?.valor ?? '');
   const [descricao, setDescricao] = useState('');
   const [nivelBateria, setNivelBateria] = useState('100');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    criarSensor({ enderecoMac, tipo, descricao, nivelBateria });
-    router.push('/sensores');
+    setError('');
+    setLoading(true);
+    try {
+      await criarSensor({ enderecoMac, tipo, descricao, nivelBateria });
+      router.push('/sensores');
+    } catch (err) {
+      setError(err.message);
+      setLoading(false);
+    }
   }
 
   return (
@@ -105,8 +114,14 @@ export default function NovoSensorPage() {
                 />
               </div>
 
-              <button type="submit" className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E]">
-                Salvar
+              {error && <p className="text-sm text-red-400">{error}</p>}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
+              >
+                {loading ? 'Salvando...' : 'Salvar'}
               </button>
             </form>
           </div>

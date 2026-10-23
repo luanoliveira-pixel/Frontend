@@ -1,5 +1,5 @@
 import { SensorIcon } from '../icons';
-import { tipoLabel } from '../../mocks/sensores';
+import { tipoLabel } from '../../lib/sensores';
 
 export default function SensorCard({ sensor, active = false, onClick }) {
   return (

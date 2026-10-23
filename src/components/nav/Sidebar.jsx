@@ -11,7 +11,8 @@ export default function Sidebar({ children, onSearchClick }) {
   return (
     <aside className="hidden h-screen w-[380px] shrink-0 flex-col overflow-y-auto border-r border-white/10 bg-[#090909] md:flex">
       <div className="flex items-center justify-between px-6 py-6">
-        <span className="text-[20px] font-medium text-white">NÓMIO</span>
+        {/* eslint-disable-next-line @next/next/no-img-element -- output: 'export' não usa o otimizador do next/image */}
+        <img src="/logo-nav.png" alt="Nómio" className="h-9 w-auto" />
         <div className="flex items-center gap-4 text-white">
           {onSearchClick ? (
             <button type="button" onClick={onSearchClick} aria-label="Buscar" className="-m-2 p-2">

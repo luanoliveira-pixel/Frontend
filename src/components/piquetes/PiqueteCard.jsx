@@ -15,13 +15,15 @@ export default function PiqueteCard({ piquete, active = false, onClick }) {
       <div className="relative flex flex-col gap-2 px-4 py-3">
         <span className="text-[20px] font-medium text-white">{piquete.nome}</span>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-white">
-          <span className="whitespace-nowrap">{piquete.animais} animais</span>
+          <span className="whitespace-nowrap">
+            {piquete.animaisAtivos ?? 0}{piquete.capacidadeAnimais != null ? `/${piquete.capacidadeAnimais}` : ''} animais
+          </span>
           <span className="h-3 w-px bg-white/40" />
-          <span className="whitespace-nowrap">{piquete.areaHa} ha</span>
+          <span className="whitespace-nowrap">{piquete.areaHectares ?? '—'} ha</span>
           <span className="h-3 w-px bg-white/40" />
-          <span className="flex items-center gap-1 whitespace-nowrap">
-            <span className={`h-2 w-2 rounded-full ${piquete.ocupado ? 'bg-[#6BAF65]' : 'bg-white/30'}`} />
-            {piquete.ocupado ? 'Ocupado' : 'Livre'}
+          <span className="flex items-center gap-1 whitespace-nowrap capitalize">
+            <span className={`h-2 w-2 rounded-full ${piquete.situacao === 'ativo' ? 'bg-[#6BAF65]' : 'bg-white/30'}`} />
+            {piquete.situacao ?? '—'}
           </span>
         </div>
       </div>

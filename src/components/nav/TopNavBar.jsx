@@ -21,7 +21,8 @@ export default function TopNavBar({ title, onBack, onSearchClick }) {
           <span className="truncate text-[18px]">{title}</span>
         </button>
       ) : (
-        <span className="text-[16px] font-medium text-white">NÓMIO</span>
+        // eslint-disable-next-line @next/next/no-img-element -- output: 'export' não usa o otimizador do next/image
+        <img src="/logo-nav.png" alt="Nómio" className="h-7 w-auto" />
       )}
 
       <div className="flex shrink-0 items-center gap-4 text-white">
@@ -49,7 +50,8 @@ export default function TopNavBar({ title, onBack, onSearchClick }) {
             className="absolute inset-0 bg-black/60"
           />
           <nav className="absolute right-0 top-0 flex h-full w-[240px] flex-col gap-1 bg-[#0C0C0C] px-6 py-6 shadow-xl">
-            <span className="mb-4 text-[16px] font-medium text-white">NÓMIO</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- output: 'export' não usa o otimizador do next/image */}
+            <img src="/logo-nav.png" alt="Nómio" className="mb-4 h-7 w-auto" />
             {NAV_ITEMS.map((item) => {
               const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
               return (

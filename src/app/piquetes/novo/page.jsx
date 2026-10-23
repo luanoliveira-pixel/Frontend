@@ -6,16 +6,49 @@ import Link from 'next/link';
 import Sidebar from '../../../components/nav/Sidebar';
 import TopNavBar from '../../../components/nav/TopNavBar';
 import { BackIcon } from '../../../components/icons';
-import { criarPiquete } from '../../../mocks/piquetes';
+import { criarPiquete } from '../../../lib/piquetes';
+
+const POLIGONO_PLACEHOLDER = `{
+  "type": "Polygon",
+  "coordinates": [[
+    [-54.2650, -28.3390],
+    [-54.2620, -28.3390],
+    [-54.2620, -28.3365],
+    [-54.2650, -28.3365],
+    [-54.2650, -28.3390]
+  ]]
+}`;
 
 export default function NovoPiquetePage() {
   const router = useRouter();
   const [nome, setNome] = useState('');
+  const [descricao, setDescricao] = useState('');
+  const [areaHectares, setAreaHectares] = useState('');
+  const [capacidadeAnimais, setCapacidadeAnimais] = useState('');
+  const [poligono, setPoligono] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    criarPiquete({ nome });
-    router.push('/piquetes');
+    setError('');
+
+    let poligonoJson;
+    try {
+      poligonoJson = JSON.parse(poligono);
+    } catch {
+      setError('Polígono inválido: cole um GeoJSON válido (veja o exemplo no placeholder).');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await criarPiquete({ nome, descricao, areaHectares, capacidadeAnimais, poligono: poligonoJson });
+      router.push('/piquetes');
+    } catch (err) {
+      setError(err.message);
+      setLoading(false);
+    }
   }
 
   return (
@@ -49,8 +82,74 @@ export default function NovoPiquetePage() {
                 />
               </div>
 
-              <button type="submit" className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E]">
-                Salvar
+              <div className="flex flex-col gap-2">
+                <label htmlFor="descricao" className="text-[16px] text-white">
+                  Descrição
+                </label>
+                <input
+                  id="descricao"
+                  type="text"
+                  value={descricao}
+                  onChange={(event) => setDescricao(event.target.value)}
+                  maxLength={255}
+                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="areaHectares" className="text-[16px] text-white">
+                  Área (hectares)
+                </label>
+                <input
+                  id="areaHectares"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  value={areaHectares}
+                  onChange={(event) => setAreaHectares(event.target.value)}
+                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="capacidadeAnimais" className="text-[16px] text-white">
+                  Capacidade de animais
+                </label>
+                <input
+                  id="capacidadeAnimais"
+                  type="number"
+                  min="1"
+                  value={capacidadeAnimais}
+                  onChange={(event) => setCapacidadeAnimais(event.target.value)}
+                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="poligono" className="text-[16px] text-white">
+                  Polígono (GeoJSON)
+                </label>
+                {/* Backend exige o perímetro real em GeoJSON (ver GeoJsonPolygon); ainda não há
+                    desenho de mapa na UI, então por enquanto é colar o JSON aqui. */}
+                <textarea
+                  id="poligono"
+                  value={poligono}
+                  onChange={(event) => setPoligono(event.target.value)}
+                  placeholder={POLIGONO_PLACEHOLDER}
+                  required
+                  rows={6}
+                  className="rounded-[4px] border border-[#D4F083] bg-transparent px-4 py-3 font-mono text-[12px] text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-[#D4F083]"
+                />
+              </div>
+
+              {error && <p className="text-sm text-red-400">{error}</p>}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
+              >
+                {loading ? 'Salvando...' : 'Salvar'}
               </button>
             </form>
           </div>

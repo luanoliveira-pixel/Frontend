@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import CowTagIcon from '../../components/CowTagIcon';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -80,13 +79,8 @@ export default function LoginPage() {
       </svg>
 
       <div className="relative z-10 flex flex-col items-center pt-[104px]">
-        <p
-          className="text-[32px] leading-[16px] font-normal text-[#0C1C2E]"
-          style={{ fontVariationSettings: '"wdth" 100' }}
-        >
-          Nómio
-        </p>
-        <CowTagIcon className="mt-2 h-[144px] w-[165px]" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- output: 'export' não usa o otimizador do next/image */}
+        <img src="/logo.png" alt="Nómio" className="h-[144px] w-auto" />
       </div>
 
       <div className="relative z-10 mt-28 px-6">
