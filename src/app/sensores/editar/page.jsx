@@ -69,7 +69,7 @@ function EditarSensorForm() {
           onChange={(event) => setEnderecoMac(event.target.value)}
           maxLength={12}
           required
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         />
       </div>
 
@@ -81,7 +81,7 @@ function EditarSensorForm() {
           id="tipo"
           value={tipo}
           onChange={(event) => setTipo(event.target.value)}
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         >
           {tipos.map((opcao) => (
             <option key={opcao.valor} value={opcao.valor}>
@@ -101,7 +101,7 @@ function EditarSensorForm() {
           value={descricao}
           onChange={(event) => setDescricao(event.target.value)}
           maxLength={100}
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         />
       </div>
 
@@ -116,7 +116,7 @@ function EditarSensorForm() {
           max={100}
           value={nivelBateria}
           onChange={(event) => setNivelBateria(event.target.value)}
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         />
       </div>
 
@@ -128,7 +128,7 @@ function EditarSensorForm() {
           id="situacao"
           value={situacao}
           onChange={(event) => setSituacao(event.target.value)}
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         >
           <option value="ativo">Ativo</option>
           <option value="inativo">Inativo</option>
@@ -140,7 +140,7 @@ function EditarSensorForm() {
       <button
         type="submit"
         disabled={loading}
-        className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
+        className="h-14 rounded-[var(--radius-sm)] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
       >
         {loading ? 'Salvando...' : 'Salvar'}
       </button>

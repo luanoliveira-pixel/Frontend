@@ -6,7 +6,7 @@ export default function SensorCard({ sensor, active = false, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className={`flex w-full items-center gap-3 rounded-[4px] border px-4 py-3 text-left transition-colors ${
+      className={`flex w-full items-center gap-3 rounded-[var(--radius-lg)] border px-4 py-3 text-left transition-colors ${
         active ? 'border-[#CCED6B]' : 'border-white/10 hover:border-white/30'
       } bg-[#161616]`}
     >

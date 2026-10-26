@@ -1,59 +1,79 @@
+import {
+  Search,
+  Bell,
+  Menu,
+  ChevronLeft,
+  Wifi,
+  Pencil,
+  Trash2,
+  Home,
+  MapPin,
+  BatteryMedium,
+  TrendingUp,
+  BarChart2,
+  ScatterChart,
+} from 'lucide-react';
+import { PiCowLight } from 'react-icons/pi';
+
+// Ícones da aplicação vêm do lucide-react (lib tipo Icons8/Feather: traço fino,
+// pontas arredondadas). O traço padrão da lib (2) é mais grosso que o resto da
+// UI, então achatamos para 1.6 pra manter a mesma leveza visual em todo lugar.
+const STROKE = 1.6;
+
 export function SearchIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="7" cy="7" r="5" />
-      <path d="M14.5 14.5L11 11" strokeLinecap="round" />
-    </svg>
-  );
+  return <Search className={className} strokeWidth={STROKE} />;
 }
 
 export function BellIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4 6.5a4 4 0 0 1 8 0c0 3 1 4 1 4H3s1-1 1-4Z" strokeLinejoin="round" />
-      <path d="M6.5 12.5a1.5 1.5 0 0 0 3 0" strokeLinecap="round" />
-    </svg>
-  );
+  return <Bell className={className} strokeWidth={STROKE} />;
 }
 
 export function MenuIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" xmlns="http://www.w3.org/2000/svg">
-      <path d="M2 4.5h12M2 8h12M2 11.5h12" strokeLinecap="round" />
-    </svg>
-  );
+  return <Menu className={className} strokeWidth={STROKE} />;
 }
 
 export function BackIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" xmlns="http://www.w3.org/2000/svg">
-      <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <ChevronLeft className={className} strokeWidth={STROKE} />;
 }
 
 export function SensorIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none" />
-      <path d="M5.5 5.5a3.6 3.6 0 0 1 5 0M3.3 3.3a6.8 6.8 0 0 1 9.4 0" strokeLinecap="round" />
-    </svg>
-  );
+  return <Wifi className={className} strokeWidth={STROKE} />;
 }
 
 export function EditIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" xmlns="http://www.w3.org/2000/svg">
-      <path d="M11.5 2.5a1.4 1.4 0 0 1 2 2L5 13l-3 1 1-3 8.5-8.5Z" strokeLinejoin="round" />
-    </svg>
-  );
+  return <Pencil className={className} strokeWidth={STROKE} />;
 }
 
 export function TrashIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" xmlns="http://www.w3.org/2000/svg">
-      <path d="M2.5 4.5h11M6 4.5V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M6.5 7.5v4M9.5 7.5v4" strokeLinecap="round" />
-      <path d="M3.5 4.5 4 13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l.5-8.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <Trash2 className={className} strokeWidth={STROKE} />;
+}
+
+export function HomeIcon({ className = 'h-4 w-4' }) {
+  return <Home className={className} strokeWidth={STROKE} />;
+}
+
+export function PiqueteIcon({ className = 'h-4 w-4' }) {
+  return <MapPin className={className} strokeWidth={STROKE} />;
+}
+
+export function BatteryIcon({ className = 'h-4 w-4' }) {
+  return <BatteryMedium className={className} strokeWidth={STROKE} />;
+}
+
+export function TrendIcon({ className = 'h-4 w-4' }) {
+  return <TrendingUp className={className} strokeWidth={STROKE} />;
+}
+
+export function BarsIcon({ className = 'h-4 w-4' }) {
+  return <BarChart2 className={className} strokeWidth={STROKE} />;
+}
+
+export function DotsIcon({ className = 'h-4 w-4' }) {
+  return <ScatterChart className={className} strokeWidth={STROKE} />;
+}
+
+// Lucide não tem ícone de vaca/boi — esse é o único dos ícones que vem do
+// Phosphor (react-icons/pi) em vez do lucide, mesmo peso visual das outras.
+export function AnimalIcon({ className = 'h-4 w-4' }) {
+  return <PiCowLight className={className} />;
 }

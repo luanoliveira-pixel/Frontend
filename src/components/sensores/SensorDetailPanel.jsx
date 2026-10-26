@@ -29,7 +29,7 @@ export default function SensorDetailPanel({ sensor, onDeleted }) {
         <MapPlaceholder variant={Number(sensor.id)} className="h-full w-full" />
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 rounded-t-[4px] bg-[#F8F8F0] px-6 py-6">
+      <div className="flex flex-1 flex-col gap-4 rounded-t-[var(--radius-lg)] bg-[#F8F8F0] px-6 py-6">
         <div className="flex items-start justify-between gap-4">
           <h1 className="text-[20px] font-medium text-[#090909]">{sensor.descricao}</h1>
           <div className="flex shrink-0 items-center gap-3 text-[#090909]/60">

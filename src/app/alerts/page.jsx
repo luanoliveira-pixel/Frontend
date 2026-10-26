@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Sidebar from '../../components/nav/Sidebar';
 import TopNavBar from '../../components/nav/TopNavBar';
+import PageHeader from '../../components/dashboard/PageHeader';
 import AlertCard from '../../components/alerts/AlertCard';
 import { listarAlertas } from '../../lib/alertas';
 
@@ -24,9 +25,10 @@ export default function AlertsPage() {
 
       <div className="flex flex-1 flex-col">
         <TopNavBar />
+        <PageHeader title="Alertas" subtitle="Eventos recentes do rebanho e dos equipamentos" alertCount={alertas.length} />
 
-        <div className="flex flex-1 flex-col gap-4 px-6 py-8 md:mx-auto md:w-full md:max-w-[600px]">
-          <h1 className="text-[18px] font-medium text-white">Alertas</h1>
+        <div className="flex flex-1 flex-col gap-4 px-6 py-8 md:mx-auto md:w-full md:max-w-[640px] md:px-8">
+          <h1 className="text-[18px] font-medium text-white md:hidden">Alertas</h1>
           {loading && <p className="text-[14px] text-white/40">Carregando...</p>}
           {error && <p className="text-[14px] text-red-400">{error}</p>}
           {!loading && !error && (

@@ -2,9 +2,15 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import MapPlaceholder from '../MapPlaceholder';
 import { deletarPiquete } from '../../lib/piquetes';
 import { EditIcon, TrashIcon } from '../icons';
+
+const PiqueteMap = dynamic(() => import('./PiqueteMap'), {
+  ssr: false,
+  loading: () => <MapPlaceholder className="h-full w-full" />,
+});
 
 // Sem botão "Voltar" aqui: no Figma a navegação de volta mora no NavBar
 // (título contextual "< Santa Helena"), não sobreposta ao mapa.
@@ -28,10 +34,10 @@ export default function PiqueteDetailPanel({ piquete, onDeleted }) {
   return (
     <div className="flex h-full w-full flex-1 flex-col">
       <div className="h-[60%] min-h-[340px] w-full shrink-0">
-        <MapPlaceholder variant={piquete.mapVariant} className="h-full w-full" />
+        <PiqueteMap poligono={piquete.poligono} mapVariant={piquete.mapVariant} className="h-full w-full" />
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 rounded-t-[4px] bg-[#F8F8F0] px-6 py-6">
+      <div className="flex flex-1 flex-col gap-4 rounded-t-[var(--radius-lg)] bg-[#F8F8F0] px-6 py-6">
         <div className="flex items-start justify-between gap-4">
           <h1 className="text-[20px] font-medium text-[#090909]">{piquete.nome}</h1>
           <div className="flex shrink-0 items-center gap-3 text-[#090909]/60">

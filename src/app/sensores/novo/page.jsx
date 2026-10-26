@@ -61,7 +61,7 @@ export default function NovoSensorPage() {
                   maxLength={12}
                   placeholder="001A2B3C4D5E"
                   required
-                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-[#D4F083]"
+                  className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-[#D4F083]"
                 />
               </div>
 
@@ -73,7 +73,7 @@ export default function NovoSensorPage() {
                   id="tipo"
                   value={tipo}
                   onChange={(event) => setTipo(event.target.value)}
-                  className="h-12 rounded-[4px] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                  className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
                 >
                   {tipos.map((opcao) => (
                     <option key={opcao.valor} value={opcao.valor}>
@@ -94,7 +94,7 @@ export default function NovoSensorPage() {
                   onChange={(event) => setDescricao(event.target.value)}
                   maxLength={100}
                   placeholder="Coleira ESP32 com LoRa e GPS integrados"
-                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-[#D4F083]"
+                  className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-[#D4F083]"
                 />
               </div>
 
@@ -110,7 +110,7 @@ export default function NovoSensorPage() {
                   value={nivelBateria}
                   onChange={(event) => setNivelBateria(event.target.value)}
                   required
-                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                  className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
                 />
               </div>
 
@@ -119,7 +119,7 @@ export default function NovoSensorPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
+                className="h-14 rounded-[var(--radius-sm)] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
               >
                 {loading ? 'Salvando...' : 'Salvar'}
               </button>

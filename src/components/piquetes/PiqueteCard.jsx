@@ -1,15 +1,28 @@
+'use client';
+
+import dynamic from 'next/dynamic';
 import MapPlaceholder from '../MapPlaceholder';
+
+const PiqueteMap = dynamic(() => import('./PiqueteMap'), {
+  ssr: false,
+  loading: () => <MapPlaceholder className="absolute inset-0 h-full w-full" />,
+});
 
 export default function PiqueteCard({ piquete, active = false, onClick }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`relative flex h-[200px] w-full shrink-0 flex-col justify-end overflow-hidden text-left ${
+      className={`relative flex h-[200px] w-full shrink-0 flex-col justify-end overflow-hidden rounded-[var(--radius-lg)] text-left ${
         active ? 'ring-2 ring-[#CCED6B]' : ''
       }`}
     >
-      <MapPlaceholder variant={piquete.mapVariant} className="absolute inset-0 h-full w-full" />
+      <PiqueteMap
+        poligono={piquete.poligono}
+        mapVariant={piquete.mapVariant}
+        interactive={false}
+        className="absolute inset-0 h-full w-full"
+      />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#090909]" />
 
       <div className="relative flex flex-col gap-2 px-4 py-3">

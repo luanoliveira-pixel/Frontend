@@ -1,3 +1,36 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Tokens de design: nomeiam os mesmos hex já usados nas telas (não introduzem cores novas). */
+:root {
+  --bg: #090909;
+  --bg-menu: #0c0c0c;
+  --surface: #161616;
+  --surface-light: #f8f8f0;
+  --border: rgba(255, 255, 255, 0.1);
+
+  --brand: #cced6b; /* verde-lima: destaques, estado ativo, CTA primário */
+  --brand-strong: #d4f083; /* foco de input */
+  --brand-ink: #0c1c2e; /* texto escuro sobre fundo --brand */
+
+  --green-2: #6baf65;
+  --green-3: #456c47;
+  --green-4: #2e4a2f;
+  --green-5: #8fa97a;
+  --neutral: #898781;
+
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-critical: #d03b3b;
+
+  /* Escala de raio única pro app inteiro — era tudo rounded-[4px] hardcoded antes disso.
+     Cada nível mapeia pra uma função (nav/toggle, botão, campo, card, flutuante), não pro
+     tamanho do elemento — por isso dois componentes de tamanhos diferentes podem usar o
+     mesmo token. */
+  --radius-xs: 8px; /* itens de navegação, abas, paginação: retangular e discreto */
+  --radius-sm: 12px; /* botões primários/secundários e ações compactas */
+  --radius-md: 14px; /* inputs, selects, textareas, busca, filtros */
+  --radius-lg: 20px; /* cards, painéis, containers de conteúdo, dropdowns, tooltips */
+  --radius-xl: 28px; /* modais e janelas flutuantes */
+}

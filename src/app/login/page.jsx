@@ -110,7 +110,7 @@ export default function LoginPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               required
-              className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+              className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
             />
           </div>
 
@@ -118,7 +118,7 @@ export default function LoginPage() {
             <label htmlFor="password" className="text-[16px] leading-[16px] font-normal text-white">
               Senha
             </label>
-            <div className="flex h-12 items-center rounded-[4px] border border-[#D4F083] px-4">
+            <div className="flex h-12 items-center rounded-[var(--radius-md)] border border-[#D4F083] px-4">
               <input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
@@ -143,7 +143,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="relative mt-12 h-14 rounded-[4px] bg-[#CCED6B] text-[20px] font-normal leading-[16.427px] text-[#0C1C2E] shadow-[inset_0px_30px_81.3px_0px_rgba(255,255,255,0.25)] transition-opacity disabled:opacity-60"
+          className="relative mt-12 h-14 rounded-[var(--radius-sm)] bg-[#CCED6B] text-[20px] font-normal leading-[16.427px] text-[#0C1C2E] shadow-[inset_0px_30px_81.3px_0px_rgba(255,255,255,0.25)] transition-opacity disabled:opacity-60"
           style={{ fontVariationSettings: '"wdth" 100' }}
         >
           {loading ? 'Entrando...' : 'Entrar'}

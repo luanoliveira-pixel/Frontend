@@ -77,7 +77,7 @@ function EditarPiqueteForm() {
           value={nome}
           onChange={(event) => setNome(event.target.value)}
           required
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         />
       </div>
 
@@ -91,7 +91,7 @@ function EditarPiqueteForm() {
           value={descricao}
           onChange={(event) => setDescricao(event.target.value)}
           maxLength={255}
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         />
       </div>
 
@@ -106,7 +106,7 @@ function EditarPiqueteForm() {
           min="0.01"
           value={areaHectares}
           onChange={(event) => setAreaHectares(event.target.value)}
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         />
       </div>
 
@@ -120,7 +120,7 @@ function EditarPiqueteForm() {
           min="1"
           value={capacidadeAnimais}
           onChange={(event) => setCapacidadeAnimais(event.target.value)}
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         />
       </div>
 
@@ -134,7 +134,7 @@ function EditarPiqueteForm() {
           onChange={(event) => setPoligono(event.target.value)}
           required
           rows={6}
-          className="rounded-[4px] border border-[#D4F083] bg-transparent px-4 py-3 font-mono text-[12px] text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 py-3 font-mono text-[12px] text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         />
       </div>
 
@@ -146,7 +146,7 @@ function EditarPiqueteForm() {
           id="situacao"
           value={situacao}
           onChange={(event) => setSituacao(event.target.value)}
-          className="h-12 rounded-[4px] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+          className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
         >
           <option value="ativo">Ativo</option>
           <option value="inativo">Inativo</option>
@@ -158,7 +158,7 @@ function EditarPiqueteForm() {
       <button
         type="submit"
         disabled={loading}
-        className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
+        className="h-14 rounded-[var(--radius-sm)] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
       >
         {loading ? 'Salvando...' : 'Salvar'}
       </button>

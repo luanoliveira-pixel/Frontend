@@ -70,7 +70,7 @@ export default function NovoAnimalPage() {
                   onChange={(event) => setBrinco(event.target.value)}
                   maxLength={15}
                   required
-                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                  className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
                 />
               </div>
 
@@ -84,7 +84,7 @@ export default function NovoAnimalPage() {
                   value={nome}
                   onChange={(event) => setNome(event.target.value)}
                   maxLength={55}
-                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                  className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
                 />
               </div>
 
@@ -99,7 +99,7 @@ export default function NovoAnimalPage() {
                   onChange={(event) => setRaca(event.target.value)}
                   maxLength={50}
                   placeholder="Holandesa"
-                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-[#D4F083]"
+                  className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-[#D4F083]"
                 />
               </div>
 
@@ -113,7 +113,7 @@ export default function NovoAnimalPage() {
                   value={dataNascimento}
                   onChange={(event) => setDataNascimento(event.target.value)}
                   required
-                  className="h-12 rounded-[4px] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083] [color-scheme:dark]"
+                  className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-transparent px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083] [color-scheme:dark]"
                 />
               </div>
 
@@ -125,7 +125,7 @@ export default function NovoAnimalPage() {
                   id="piquete"
                   value={piqueteId}
                   onChange={(event) => setPiqueteId(event.target.value)}
-                  className="h-12 rounded-[4px] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
+                  className="h-12 rounded-[var(--radius-md)] border border-[#D4F083] bg-[#090909] px-4 text-white outline-none focus:ring-1 focus:ring-[#D4F083]"
                 >
                   <option value="">Sem piquete</option>
                   {piquetes.map((piquete) => (
@@ -141,7 +141,7 @@ export default function NovoAnimalPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-14 rounded-[4px] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
+                className="h-14 rounded-[var(--radius-sm)] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
               >
                 {loading ? 'Salvando...' : 'Salvar'}
               </button>
