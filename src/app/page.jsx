@@ -5,7 +5,8 @@ import Sidebar from '../components/nav/Sidebar';
 import TopNavBar from '../components/nav/TopNavBar';
 import PageHeader from '../components/dashboard/PageHeader';
 import Panel from '../components/dashboard/Panel';
-import StatCard from '../components/dashboard/StatCard';
+import SectionHeader from '../components/dashboard/SectionHeader';
+import { MetricGrid } from '../components/dashboard/StatCard';
 import LineAreaChart from '../components/dashboard/LineAreaChart';
 import BarChart from '../components/dashboard/BarChart';
 import DonutChart from '../components/dashboard/DonutChart';
@@ -13,7 +14,7 @@ import ScatterChart from '../components/dashboard/ScatterChart';
 import SegmentedTabs from '../components/dashboard/SegmentedTabs';
 import RadialStat from '../components/dashboard/RadialStat';
 import AlertsTable from '../components/alerts/AlertsTable';
-import { AnimalIcon, BarsIcon, BatteryIcon, BellIcon, DotsIcon, PiqueteIcon, SensorIcon, TrendIcon } from '../components/icons';
+import { AnimalIcon, PiqueteIcon, SensorIcon } from '../components/icons';
 import { listarAlertas } from '../lib/alertas';
 import { listarAnimais, idadeEmAnos } from '../lib/animais';
 import { listarPiquetes } from '../lib/piquetes';
@@ -136,21 +137,15 @@ export default function HomePage() {
 
   const bateriaBaixa = dados ? dados.sensores.filter((s) => s.nivelBateria != null && s.nivelBateria <= BATERIA_CRITICA).length : 0;
 
-  const statTiles = dados
+  const metricasGerais = dados
     ? [
-        { label: 'Animais ativos', value: dados.animais.length, icon: <AnimalIcon className="h-4 w-4" /> },
-        { label: 'Piquetes ativos', value: dados.piquetes.length, icon: <PiqueteIcon className="h-4 w-4" /> },
+        { label: 'Animais ativos', value: dados.animais.length, icon: <AnimalIcon className="h-4 w-4" />, context: 'no rebanho' },
+        { label: 'Piquetes ativos', value: dados.piquetes.length, icon: <PiqueteIcon className="h-4 w-4" />, context: 'na propriedade' },
         {
           label: 'Sensores ativos',
           value: dados.sensores.length,
           icon: <SensorIcon className="h-4 w-4" />,
-          badge: bateriaBaixa > 0 ? `${bateriaBaixa} com bateria crítica` : null,
-        },
-        {
-          label: 'Alertas ativos',
-          value: alertas.length,
-          icon: <BellIcon className="h-4 w-4" />,
-          tone: alertas.length > 0 ? 'critical' : 'default',
+          context: bateriaBaixa > 0 ? `${bateriaBaixa} com bateria crítica` : 'bateria ok',
         },
       ]
     : [];
@@ -229,62 +224,62 @@ export default function HomePage() {
 
           {!dadosLoading && !dadosError && (
             <>
-              <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                {statTiles.map((tile) => (
-                  <StatCard key={tile.label} icon={tile.icon} label={tile.label} value={tile.value} badge={tile.badge} tone={tile.tone} />
-                ))}
+              <section>
+                <Panel>
+                  <MetricGrid metrics={metricasGerais} />
+                </Panel>
               </section>
 
               <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-                <Panel
-                  icon={<TrendIcon className="h-4 w-4" />}
-                  title="Nascimentos de animais"
-                  value={totalNascimentosPeriodo > 0 ? totalNascimentosPeriodo : null}
-                  description="Novos registros nos últimos 12 meses"
-                  className="lg:col-span-2"
-                >
-                  {totalNascimentosPeriodo > 0 ? (
-                    <BarChart data={nascimentosBarras} height={260} />
-                  ) : (
-                    <EmptyState
-                      text={
-                        temNascimento
-                          ? 'Nenhum nascimento registrado nos últimos 12 meses.'
-                          : 'Nenhum animal com data de nascimento cadastrada ainda.'
-                      }
-                    />
-                  )}
-                </Panel>
+                <div className="flex flex-col gap-4 lg:col-span-2">
+                  <SectionHeader title="Nascimentos de animais" description="Novos registros nos últimos 12 meses" />
+                  <Panel>
+                    {totalNascimentosPeriodo > 0 ? (
+                      <BarChart data={nascimentosBarras} height={260} />
+                    ) : (
+                      <EmptyState
+                        text={
+                          temNascimento
+                            ? 'Nenhum nascimento registrado nos últimos 12 meses.'
+                            : 'Nenhum animal com data de nascimento cadastrada ainda.'
+                        }
+                      />
+                    )}
+                  </Panel>
+                </div>
 
-                <Panel icon={<BatteryIcon className="h-4 w-4" />} title="Saúde dos sensores" description="Bateria do rebanho de sensores">
-                  {dados.sensores.length > 0 ? (
-                    <div className="flex flex-1 items-center gap-4">
-                      <ul className="flex flex-1 flex-col gap-3">
-                        {metricasSensores.map((item) => (
-                          <li key={item.label} className="flex items-center gap-2">
-                            <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
-                            <span className="text-[15px] font-semibold tabular-nums text-white">{item.value}</span>
-                            <span className="text-[12px] text-white/50">{item.label}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      {segmentosBateria.length > 0 ? (
-                        <DonutChart segments={segmentosBateria} centerValue={`${pctBoaBateria}%`} centerLabel="bateria OK" size={96} hideLegend />
-                      ) : (
-                        <span className="w-24 shrink-0 text-center text-[12px] text-white/40">Sem leitura de bateria</span>
-                      )}
-                    </div>
-                  ) : (
-                    <EmptyState text="Nenhum sensor cadastrado ainda." />
-                  )}
-                </Panel>
+                <div className="flex flex-col gap-4">
+                  <SectionHeader title="Saúde dos sensores" description="Bateria do rebanho de sensores" />
+                  <Panel>
+                    {dados.sensores.length > 0 ? (
+                      <div className="flex flex-1 items-center gap-4">
+                        <ul className="flex flex-1 flex-col gap-3">
+                          {metricasSensores.map((item) => (
+                            <li key={item.label} className="flex items-center gap-2">
+                              <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+                              <span className="text-[15px] font-semibold tabular-nums text-white">{item.value}</span>
+                              <span className="text-[12px] text-white/50">{item.label}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        {segmentosBateria.length > 0 ? (
+                          <DonutChart segments={segmentosBateria} centerValue={`${pctBoaBateria}%`} centerLabel="bateria OK" size={96} hideLegend />
+                        ) : (
+                          <span className="w-24 shrink-0 text-center text-[12px] text-white/40">Sem leitura de bateria</span>
+                        )}
+                      </div>
+                    ) : (
+                      <EmptyState text="Nenhum sensor cadastrado ainda." />
+                    )}
+                  </Panel>
+                </div>
               </section>
 
               <section className="flex flex-col gap-4">
                 <SegmentedTabs tabs={TABS} active={abaAtiva} onChange={setAbaAtiva} />
 
                 {abaAtiva === 'raca' && (
-                  <Panel icon={<BarsIcon className="h-4 w-4" />} title="Animais por raça" description="Distribuição do rebanho por raça">
+                  <Panel>
                     {animaisPorRaca.length > 0 ? (
                       <BarChart data={animaisPorRaca} height={200} />
                     ) : (
@@ -294,7 +289,7 @@ export default function HomePage() {
                 )}
 
                 {abaAtiva === 'lotacao' && (
-                  <Panel icon={<PiqueteIcon className="h-4 w-4" />} title="Lotação por piquete" description="Top piquetes por ocupação">
+                  <Panel>
                     {lotacaoRanking.length > 0 ? (
                       <BarChart
                         data={lotacaoRanking}
@@ -309,7 +304,7 @@ export default function HomePage() {
                 )}
 
                 {abaAtiva === 'area' && (
-                  <Panel icon={<DotsIcon className="h-4 w-4" />} title="Área x animais" description="Área (ha) comparada à ocupação de cada piquete">
+                  <Panel>
                     {dispersaoLotacao.length >= 2 ? (
                       <ScatterChart data={dispersaoLotacao} xLabel="área (ha)" yLabel="animais" height={220} />
                     ) : (
@@ -319,7 +314,7 @@ export default function HomePage() {
                 )}
 
                 {abaAtiva === 'perfil' && (
-                  <Panel icon={<AnimalIcon className="h-4 w-4" />} title="Perfil etário" description="Faixa etária do rebanho">
+                  <Panel>
                     {animaisComIdade.length > 0 ? (
                       <LineAreaChart data={perfilIdade} height={200} />
                     ) : (
@@ -330,34 +325,40 @@ export default function HomePage() {
               </section>
 
               <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-                <Panel
-                  icon={<BellIcon className="h-4 w-4" />}
-                  title="Alertas recentes"
-                  description="Últimos eventos do rebanho e dos equipamentos"
-                  className="lg:col-span-2"
-                >
-                  {loading && <p className="text-[14px] text-white/40">Carregando...</p>}
-                  {error && <p className="text-[14px] text-red-400">{error}</p>}
-                  {!loading && !error && (
-                    alertasRecentes.length === 0 ? (
-                      <EmptyState text="Nenhum alerta no momento." />
-                    ) : (
-                      <AlertsTable alertas={alertasRecentes} total={alertas.length} />
-                    )
-                  )}
-                </Panel>
+                <div className="flex flex-col gap-4 lg:col-span-2">
+                  <SectionHeader
+                    title="Alertas recentes"
+                    description="Últimos eventos do rebanho e dos equipamentos"
+                    action={alertas.length > alertasRecentes.length ? 'Ver tudo' : null}
+                    actionHref="/alerts"
+                  />
+                  <Panel>
+                    {loading && <p className="text-[14px] text-white/40">Carregando...</p>}
+                    {error && <p className="text-[14px] text-red-400">{error}</p>}
+                    {!loading && !error && (
+                      alertasRecentes.length === 0 ? (
+                        <EmptyState text="Nenhum alerta no momento." />
+                      ) : (
+                        <AlertsTable alertas={alertasRecentes} />
+                      )
+                    )}
+                  </Panel>
+                </div>
 
-                <Panel icon={<PiqueteIcon className="h-4 w-4" />} title="Visão dos piquetes" description="Ocupação, bateria e capacidade cadastrada">
-                  {dados.piquetes.length > 0 ? (
-                    <div className="flex flex-1 items-center justify-between gap-2">
-                      <RadialStat value={lotacaoMedia} label="Ocupação média" color="#CCED6B" />
-                      <RadialStat value={pctBoaBateria} label="Bateria OK" color={SEVERITY_COLOR.good} />
-                      <RadialStat value={pctPiquetesComCapacidade} label="Capacidade cadastrada" color="#6BAF65" />
-                    </div>
-                  ) : (
-                    <EmptyState text="Nenhum piquete cadastrado ainda." />
-                  )}
-                </Panel>
+                <div className="flex flex-col gap-4">
+                  <SectionHeader title="Visão dos piquetes" description="Ocupação, bateria e capacidade cadastrada" />
+                  <Panel>
+                    {dados.piquetes.length > 0 ? (
+                      <div className="flex flex-1 items-center justify-between gap-2">
+                        <RadialStat value={lotacaoMedia} label="Ocupação média" color="#CCED6B" />
+                        <RadialStat value={pctBoaBateria} label="Bateria OK" color={SEVERITY_COLOR.good} />
+                        <RadialStat value={pctPiquetesComCapacidade} label="Capacidade cadastrada" color="#6BAF65" />
+                      </div>
+                    ) : (
+                      <EmptyState text="Nenhum piquete cadastrado ainda." />
+                    )}
+                  </Panel>
+                </div>
               </section>
             </>
           )}

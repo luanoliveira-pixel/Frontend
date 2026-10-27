@@ -6,10 +6,11 @@ export default function SensorCard({ sensor, active = false, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className={`flex w-full items-center gap-3 rounded-[var(--radius-lg)] border px-4 py-3 text-left transition-colors ${
-        active ? 'border-[#CCED6B]' : 'border-white/10 hover:border-white/30'
-      } bg-[#161616]`}
+      className={`relative flex w-full items-center gap-3 rounded-[var(--radius-lg)] bg-[#161616] px-4 py-3 text-left transition-colors ${
+        active ? 'bg-white/[0.04]' : 'hover:bg-white/[0.03]'
+      }`}
     >
+      {active && <span className="absolute inset-y-2 left-0 w-1 rounded-full bg-[#CCED6B]" />}
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#090909] text-[#CCED6B]">
         <SensorIcon className="h-4 w-4" />
       </span>

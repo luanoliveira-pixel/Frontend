@@ -1,29 +1,42 @@
-// Tile de indicador compacto (linha de KPIs no topo do dashboard). `tone="critical"` é só
-// pro card de alertas quando há alerta ativo: preenche o card com a cor de alerta (em vez do
-// cinza padrão) pra chamar atenção, mesma lógica do banner de bateria crítica que existia antes.
-// `badge` é opcional — só passar quando houver um dado real pra complementar o número.
-// Sem borda — o destaque do tom crítico fica só no fundo/ícone, a separação do fundo da
-// página vem do contraste com o --surface (#161616) ou com o vermelho translúcido.
-export default function StatCard({ icon, label, value, badge, tone = 'default' }) {
+// Grade de métricas: substitui o tile "um número gigante por card" por métricas lado a lado
+// (3 colunas), cada uma com rótulo, ícone + valor + unidade e uma linha de contexto —
+// mesmo padrão de leitura da grade de métricas de piquete (rótulo / valor / contexto).
+export function MetricGrid({ metrics }) {
+  return (
+    <div className="grid grid-cols-3 gap-x-4 gap-y-6">
+      {metrics.map((metric) => (
+        <div key={metric.label} className="flex flex-col gap-1.5">
+          <span className="text-[12px] font-medium text-white/50">{metric.label}</span>
+          <span className="flex items-baseline gap-1.5">
+            {metric.icon && <span className="text-white/50">{metric.icon}</span>}
+            <span className="text-[22px] font-bold leading-none tracking-[-0.01em] tabular-nums text-white">{metric.value}</span>
+            {metric.unit && <span className="text-[13px] font-medium text-white/50">{metric.unit}</span>}
+          </span>
+          {metric.context && <span className="text-[11px] text-white/40">{metric.context}</span>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Card estreito de status (ex.: alertas ativos): chip discreto em vez de fundo colorido
+// preenchendo o card inteiro — o tom crítico fica só no ícone e no chip.
+export function StatusCard({ icon, label, value, badge, tone = 'default' }) {
   const isCritical = tone === 'critical';
 
   return (
-    <div
-      className={`flex flex-col gap-3 rounded-[var(--radius-lg)] px-4 py-4 ${
-        isCritical ? 'bg-[#d03b3b]/10' : 'bg-[#161616]'
-      }`}
-    >
+    <div className="flex flex-1 flex-col justify-between gap-5">
       <div className="flex items-center gap-3">
         <span
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] ${
-            isCritical ? 'bg-[#d03b3b]/15 text-[#d03b3b]' : 'bg-[#CCED6B]/15 text-[#CCED6B]'
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] ${
+            isCritical ? 'bg-[#d03b3b]/15 text-[#d03b3b]' : 'bg-white/5 text-white/60'
           }`}
         >
           {icon}
         </span>
         <div className="flex flex-col">
-          <span className="text-[12px] text-white/50">{label}</span>
-          <span className="text-[24px] font-semibold tabular-nums text-white">{value}</span>
+          <span className="text-[12px] font-medium text-white/50">{label}</span>
+          <span className="text-[22px] font-bold leading-none tracking-[-0.01em] tabular-nums text-white">{value}</span>
         </div>
       </div>
       {badge && (

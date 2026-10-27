@@ -1,21 +1,21 @@
 'use client';
 
-// Segmented control: container arredondado com uma pílula preenchida na cor de destaque
-// marcando a aba ativa — mesmo padrão visual do item ativo da sidebar. Sem borda, só o
-// contraste do --surface (#161616) contra o fundo da página separa o container.
+// Abas em texto com sublinhado de 2px na cor de destaque para a ativa — sem pílula
+// preenchida, só o traço embaixo marca o estado.
 export default function SegmentedTabs({ tabs, active, onChange }) {
   return (
-    <div className="inline-flex flex-wrap gap-1 rounded-[var(--radius-sm)] bg-[#161616] p-1">
+    <div className="flex flex-wrap gap-6 border-b border-white/10">
       {tabs.map((tab) => (
         <button
           key={tab.id}
           type="button"
           onClick={() => onChange(tab.id)}
-          className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-            active === tab.id ? 'bg-[#CCED6B] text-[#0c1c2e]' : 'text-white/60 hover:text-white'
+          className={`relative pb-3 text-[14px] font-medium transition-colors ${
+            active === tab.id ? 'text-[#CCED6B]' : 'text-white/50 hover:text-white/80'
           }`}
         >
           {tab.label}
+          {active === tab.id && <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[#CCED6B]" />}
         </button>
       ))}
     </div>

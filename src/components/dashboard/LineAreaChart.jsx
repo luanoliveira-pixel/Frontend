@@ -21,9 +21,9 @@ export default function LineAreaChart({ data, height = 220, color }) {
           backgroundColor: (context) => {
             const { chart } = context;
             const { ctx, chartArea } = chart;
-            if (!chartArea) return withAlpha(lineColor, 0.2);
+            if (!chartArea) return withAlpha(lineColor, 0.1);
             const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-            gradient.addColorStop(0, withAlpha(lineColor, 0.35));
+            gradient.addColorStop(0, withAlpha(lineColor, 0.1));
             gradient.addColorStop(1, withAlpha(lineColor, 0));
             return gradient;
           },
