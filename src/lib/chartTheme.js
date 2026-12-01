@@ -56,6 +56,7 @@ function readThemeColors() {
     good: readVar('--status-good', '#0ca30c'),
     warning: readVar('--status-warning', '#fab219'),
     critical: readVar('--status-critical', '#d03b3b'),
+    bg: readVar('--bg', '#090909'),
     surface: readVar('--surface', '#161616'),
     border: readVar('--border', 'rgba(255, 255, 255, 0.1)'),
     // Branco é a cor-base de texto/grid usada em todo o app (text-white/50, border-white/10,

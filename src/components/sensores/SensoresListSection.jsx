@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PlusIcon } from '../icons';
 import SituacaoLista from '../situacao/SituacaoLista';
 import SensorCard from './SensorCard';
 
@@ -17,11 +18,9 @@ export default function SensoresListSection({ lista, sensores, selectedId, onSel
       ) : (
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] font-medium text-white">Sensores</h2>
-          <Link
-            href="/sensores/novo"
-            className="rounded-[var(--radius-sm)] border border-[#CCED6B] px-4 py-1.5 text-[14px] text-[#CCED6B]"
-          >
-            Adicionar +
+          <Link href="/sensores/novo" className="btn btn-tinted">
+            <PlusIcon className="h-4 w-4" />
+            Adicionar
           </Link>
         </div>
       )}

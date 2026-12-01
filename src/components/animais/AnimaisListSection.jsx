@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PlusIcon } from '../icons';
 import SituacaoLista from '../situacao/SituacaoLista';
 import AnimalCard from './AnimalCard';
 
@@ -17,11 +18,9 @@ export default function AnimaisListSection({ lista, animais, selectedId, onSelec
       ) : (
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] font-medium text-white">Animais</h2>
-          <Link
-            href="/animais/novo"
-            className="rounded-[var(--radius-sm)] border border-[#CCED6B] px-4 py-1.5 text-[14px] text-[#CCED6B]"
-          >
-            Adicionar +
+          <Link href="/animais/novo" className="btn btn-tinted">
+            <PlusIcon className="h-4 w-4" />
+            Adicionar
           </Link>
         </div>
       )}

@@ -13,7 +13,7 @@ export default function ArquivadoItem({ titulo, subtitulo, reativando, onReativa
         type="button"
         onClick={onReativar}
         disabled={reativando}
-        className="flex shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[#CCED6B] px-3 py-1.5 text-[13px] font-medium text-[#CCED6B] hover:bg-[#CCED6B]/10 disabled:opacity-50"
+        className="btn btn-tinted shrink-0"
       >
         <RestoreIcon className="h-4 w-4" />
         {reativando ? 'Reativando...' : 'Reativar'}

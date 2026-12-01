@@ -51,11 +51,10 @@ export default function Sidebar({ children, onSearchClick }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`relative flex items-center gap-3 rounded-[var(--radius-xs)] px-3 py-2.5 text-[15px] transition-colors ${
+              className={`flex items-center gap-3 rounded-[var(--radius-xs)] px-3 py-2.5 text-[15px] transition-colors ${
                 active ? 'text-[#CCED6B]' : 'text-white/70 hover:text-white'
               }`}
             >
-              {active && <span className="absolute -left-4 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full bg-[#CCED6B]" />}
               <Icon className="h-4 w-4 shrink-0" strokeWidth={active ? 2 : 1.6} />
               {item.label}
             </Link>

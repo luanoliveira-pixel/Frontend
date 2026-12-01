@@ -24,7 +24,7 @@ export default function DetailSheet({ media, editHref, onArchive, archiving, tit
           <Link
             href={editHref}
             aria-label="Editar"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#090909]/60 text-white hover:bg-[#090909]/80"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#090909]/60 text-white transition active:scale-95 hover:bg-[#090909]/80"
           >
             <EditIcon className="h-4 w-4" />
           </Link>
@@ -34,7 +34,7 @@ export default function DetailSheet({ media, editHref, onArchive, archiving, tit
             disabled={archiving}
             aria-label="Arquivar"
             title="Arquivar"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#090909]/60 text-white hover:bg-[#d03b3b]/80 disabled:opacity-50"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#090909]/60 text-white transition active:scale-95 hover:bg-[#d03b3b]/80 disabled:opacity-50"
           >
             <ArchiveIcon className="h-4 w-4" />
           </button>

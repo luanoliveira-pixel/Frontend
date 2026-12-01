@@ -7,12 +7,13 @@ import {
   ChevronLeft,
   Wifi,
   Pencil,
+  Plus,
+  Gauge,
   Home,
+  MapPinOff,
   MapPin,
   BatteryMedium,
-  TrendingUp,
   BarChart2,
-  ScatterChart,
 } from 'lucide-react';
 import { PiCowLight } from 'react-icons/pi';
 
@@ -65,16 +66,20 @@ export function BatteryIcon({ className = 'h-4 w-4' }) {
   return <BatteryMedium className={className} strokeWidth={STROKE} />;
 }
 
-export function TrendIcon({ className = 'h-4 w-4' }) {
-  return <TrendingUp className={className} strokeWidth={STROKE} />;
+export function GaugeIcon({ className = 'h-4 w-4' }) {
+  return <Gauge className={className} strokeWidth={STROKE} />;
+}
+
+export function OutOfAreaIcon({ className = 'h-4 w-4' }) {
+  return <MapPinOff className={className} strokeWidth={STROKE} />;
+}
+
+export function PlusIcon({ className = 'h-4 w-4' }) {
+  return <Plus className={className} strokeWidth={2} />;
 }
 
 export function BarsIcon({ className = 'h-4 w-4' }) {
   return <BarChart2 className={className} strokeWidth={STROKE} />;
-}
-
-export function DotsIcon({ className = 'h-4 w-4' }) {
-  return <ScatterChart className={className} strokeWidth={STROKE} />;
 }
 
 // Lucide não tem ícone de vaca/boi — esse é o único dos ícones que vem do

@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Botões no estilo iOS: cápsula, peso semibold, sem contorno e um leve "afundar" ao tocar.
+   .btn-primary = ação principal (preenchido); .btn-tinted = ação secundária (fundo translúcido
+   da cor de destaque). */
+@layer components {
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-full font-semibold tracking-[-0.01em] transition duration-150 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply h-[52px] px-6 text-[17px] text-[#0C1C2E] bg-[#CCED6B] hover:bg-[#D4F083];
+  }
+  .btn-tinted {
+    @apply h-9 px-4 text-[14px] text-[#CCED6B] bg-[#CCED6B]/[0.14] hover:bg-[#CCED6B]/[0.22];
+  }
+}
+
 /* Tokens de design: nomeiam os mesmos hex já usados nas telas (não introduzem cores novas). */
 :root {
   --bg: #090909;

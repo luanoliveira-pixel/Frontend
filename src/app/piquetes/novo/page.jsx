@@ -147,7 +147,7 @@ export default function NovoPiquetePage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-14 rounded-[var(--radius-sm)] bg-[#CCED6B] text-[18px] font-normal text-[#0C1C2E] disabled:opacity-60"
+                className="btn btn-primary w-full"
               >
                 {loading ? 'Salvando...' : 'Salvar'}
               </button>

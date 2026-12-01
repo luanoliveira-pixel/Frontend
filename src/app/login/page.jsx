@@ -143,8 +143,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="relative mt-12 h-14 rounded-[var(--radius-sm)] bg-[#CCED6B] text-[20px] font-normal leading-[16.427px] text-[#0C1C2E] shadow-[inset_0px_30px_81.3px_0px_rgba(255,255,255,0.25)] transition-opacity disabled:opacity-60"
-          style={{ fontVariationSettings: '"wdth" 100' }}
+          className="btn btn-primary relative mt-12 w-full"
         >
           {loading ? 'Entrando...' : 'Entrar'}
         </button>
