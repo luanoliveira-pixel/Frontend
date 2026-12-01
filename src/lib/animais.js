@@ -2,13 +2,10 @@ import { apiFetch } from './api';
 
 // Lista paginada (GET /animais traz no máximo 100 por página); 100 cobre a UI atual,
 // que ainda não tem paginação. brinco é filtro opcional (match parcial no backend).
-//
-// GET /animais não filtra por situacao (devolve inativos também — o DELETE do backend é soft,
-// só muda a situacao pra preservar histórico de vínculos). Sem esse filtro aqui, um animal
-// "excluído" reaparecia na lista a cada F5.
-export async function listarAnimais({ brinco } = {}) {
-  const pagina = await apiFetch('/animais', { params: { page: 0, size: 100, brinco } });
-  return pagina.content.filter((animal) => animal.situacao !== 'inativo');
+// situacao ('ativo' | 'inativo') filtra no backend; sem ela vêm os dois.
+export async function listarAnimais({ situacao, brinco } = {}) {
+  const pagina = await apiFetch('/animais', { params: { page: 0, size: 100, situacao, brinco } });
+  return pagina.content;
 }
 
 export async function buscarAnimal(id) {
@@ -41,8 +38,9 @@ export async function criarAnimal({ brinco, nome, raca, dataNascimento }) {
   });
 }
 
-// PUT substitui o animal inteiro (mesma validação do cadastro: brinco continua obrigatório).
-export async function atualizarAnimal(id, { brinco, nome, raca, dataNascimento, situacao }) {
+// PUT substitui o animal inteiro (mesma validação do cadastro: brinco continua obrigatório),
+// inclusive paiId/maeId: quem chama precisa reenviar os atuais pra não apagá-los.
+export async function atualizarAnimal(id, { brinco, nome, raca, dataNascimento, situacao, paiId, maeId }) {
   return apiFetch(`/animais/${id}`, {
     method: 'PUT',
     body: {
@@ -51,13 +49,21 @@ export async function atualizarAnimal(id, { brinco, nome, raca, dataNascimento, 
       raca: raca || null,
       dataNascimento: dataNascimento || null,
       situacao: situacao || null,
+      paiId: paiId ?? null,
+      maeId: maeId ?? null,
     },
   });
 }
 
-// soft delete no backend (situacao -> inativo); o animal continua existindo pro histórico.
+// Arquivar = soft delete no backend (situacao -> inativo); o animal continua existindo pro
+// histórico e volta com reativarAnimal.
 export async function deletarAnimal(id) {
   return apiFetch(`/animais/${id}`, { method: 'DELETE' });
+}
+
+// Reativação é o PUT com o registro completo e situacao 'ativo' (não há rota própria).
+export async function reativarAnimal(animal) {
+  return atualizarAnimal(animal.id, { ...animal, situacao: 'ativo' });
 }
 
 // vincula o animal a um piquete, encerrando o vínculo anterior se houver (regra do backend:

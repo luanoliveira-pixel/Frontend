@@ -24,6 +24,9 @@ function EditarAnimalForm() {
   const [carregando, setCarregando] = useState(true);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // O PUT substitui o animal inteiro: pai e mãe não têm campo no formulário, mas precisam ser
+  // reenviados como estão pra não serem apagados.
+  const [parentesco, setParentesco] = useState({ paiId: null, maeId: null });
 
   useEffect(() => {
     if (!id) {
@@ -31,13 +34,14 @@ function EditarAnimalForm() {
       setCarregando(false);
       return;
     }
-    Promise.all([buscarAnimal(id), listarPiquetes(), buscarPiqueteIdDoAnimal(id)])
+    Promise.all([buscarAnimal(id), listarPiquetes({ situacao: 'ativo' }), buscarPiqueteIdDoAnimal(id)])
       .then(([animal, listaPiquetes, piqueteAtualId]) => {
         setBrinco(animal.brinco ?? '');
         setNome(animal.nome ?? '');
         setRaca(animal.raca ?? '');
         setDataNascimento(animal.dataNascimento ?? '');
         setSituacao(animal.situacao ?? 'ativo');
+        setParentesco({ paiId: animal.paiId, maeId: animal.maeId });
         setPiquetes(listaPiquetes);
         setPiqueteId(piqueteAtualId ?? '');
         setPiqueteIdOriginal(piqueteAtualId ?? '');
@@ -51,7 +55,7 @@ function EditarAnimalForm() {
     setError('');
     setLoading(true);
     try {
-      await atualizarAnimal(id, { brinco, nome, raca, dataNascimento, situacao });
+      await atualizarAnimal(id, { brinco, nome, raca, dataNascimento, situacao, ...parentesco });
       if (piqueteId !== piqueteIdOriginal) {
         if (piqueteId) {
           await vincularPiquete(id, piqueteId);

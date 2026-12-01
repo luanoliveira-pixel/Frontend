@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import SituacaoLista from '../situacao/SituacaoLista';
 import SensorCard from './SensorCard';
 
-export default function SensoresListSection({ sensores, selectedId, onSelect, searchOpen, search, onSearchChange }) {
+export default function SensoresListSection({ lista, sensores, selectedId, onSelect, searchOpen, search, onSearchChange }) {
   return (
     <div className="flex flex-col gap-4 px-6 py-6">
       {searchOpen ? (
@@ -25,17 +26,17 @@ export default function SensoresListSection({ sensores, selectedId, onSelect, se
         </div>
       )}
 
-      <div className="flex flex-col gap-3">
-        {sensores.length === 0 && <p className="text-[14px] text-white/40">Nenhum sensor encontrado.</p>}
-        {sensores.map((sensor) => (
-          <SensorCard
-            key={sensor.id}
-            sensor={sensor}
-            active={sensor.id === selectedId}
-            onClick={() => onSelect(sensor.id)}
-          />
-        ))}
-      </div>
+      <SituacaoLista
+        lista={lista}
+        itens={sensores}
+        entidade="Sensor"
+        className="gap-3"
+        vazio={{ ativo: 'Nenhum sensor ativo.', inativo: 'Nenhum sensor arquivado.' }}
+        renderAtivo={(sensor) => (
+          <SensorCard key={sensor.id} sensor={sensor} active={sensor.id === selectedId} onClick={() => onSelect(sensor.id)} />
+        )}
+        descreverArquivado={(sensor) => ({ titulo: sensor.descricao || sensor.enderecoMac, subtitulo: sensor.descricao ? sensor.enderecoMac : null })}
+      />
     </div>
   );
 }

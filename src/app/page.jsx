@@ -6,7 +6,7 @@ import TopNavBar from '../components/nav/TopNavBar';
 import PageHeader from '../components/dashboard/PageHeader';
 import Panel from '../components/dashboard/Panel';
 import SectionHeader from '../components/dashboard/SectionHeader';
-import { MetricGrid } from '../components/dashboard/StatCard';
+import KpiCard from '../components/dashboard/KpiCard';
 import LineAreaChart from '../components/dashboard/LineAreaChart';
 import BarChart from '../components/dashboard/BarChart';
 import DonutChart from '../components/dashboard/DonutChart';
@@ -14,7 +14,7 @@ import ScatterChart from '../components/dashboard/ScatterChart';
 import SegmentedTabs from '../components/dashboard/SegmentedTabs';
 import RadialStat from '../components/dashboard/RadialStat';
 import AlertsTable from '../components/alerts/AlertsTable';
-import { AnimalIcon, PiqueteIcon, SensorIcon } from '../components/icons';
+import { AnimalIcon, BarsIcon, PiqueteIcon, SensorIcon } from '../components/icons';
 import { listarAlertas } from '../lib/alertas';
 import { listarAnimais, idadeEmAnos } from '../lib/animais';
 import { listarPiquetes } from '../lib/piquetes';
@@ -129,7 +129,11 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    Promise.all([listarAnimais(), listarPiquetes(), listarSensores()])
+    Promise.all([
+      listarAnimais({ situacao: 'ativo' }),
+      listarPiquetes({ situacao: 'ativo' }),
+      listarSensores({ situacao: 'ativo' }),
+    ])
       .then(([animais, piquetes, sensores]) => setDados({ animais, piquetes, sensores }))
       .catch((err) => setDadosError(err.message))
       .finally(() => setDadosLoading(false));
@@ -146,6 +150,7 @@ export default function HomePage() {
           value: dados.sensores.length,
           icon: <SensorIcon className="h-4 w-4" />,
           context: bateriaBaixa > 0 ? `${bateriaBaixa} com bateria crítica` : 'bateria ok',
+          tone: bateriaBaixa > 0 ? 'critical' : 'default',
         },
       ]
     : [];
@@ -218,147 +223,132 @@ export default function HomePage() {
         <TopNavBar />
         <PageHeader title="Dashboard" subtitle="Visão geral do rebanho" alertCount={alertas.length} />
 
-        <div className="flex flex-1 flex-col gap-5 px-6 py-6 md:px-8 md:py-8">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-8 px-6 py-6 md:px-8 md:py-8">
           {dadosLoading && <p className="text-[14px] text-white/40">Carregando painel...</p>}
-          {dadosError && <p className="text-[14px] text-red-400">{dadosError}</p>}
+          {dadosError && (
+            <Panel>
+              <p className="text-[14px] text-red-400">Não foi possível carregar o painel: {dadosError}</p>
+            </Panel>
+          )}
 
           {!dadosLoading && !dadosError && (
             <>
-              <section>
-                <Panel>
-                  <MetricGrid metrics={metricasGerais} />
-                </Panel>
+              <section aria-label="Indicadores gerais" className="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-5">
+                {metricasGerais.map((metrica) => (
+                  <KpiCard key={metrica.label} {...metrica} />
+                ))}
               </section>
 
-              <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-                <div className="flex flex-col gap-4 lg:col-span-2">
-                  <SectionHeader title="Nascimentos de animais" description="Novos registros nos últimos 12 meses" />
-                  <Panel>
-                    {totalNascimentosPeriodo > 0 ? (
-                      <BarChart data={nascimentosBarras} height={260} />
-                    ) : (
-                      <EmptyState
-                        text={
-                          temNascimento
-                            ? 'Nenhum nascimento registrado nos últimos 12 meses.'
-                            : 'Nenhum animal com data de nascimento cadastrada ainda.'
-                        }
-                      />
-                    )}
-                  </Panel>
-                </div>
+              <section className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-5">
+                <Bloco className="lg:col-span-2" title="Nascimentos de animais" description="Novos registros nos últimos 12 meses">
+                  {totalNascimentosPeriodo > 0 ? (
+                    <BarChart data={nascimentosBarras} height={260} />
+                  ) : (
+                    <EmptyState
+                      text={
+                        temNascimento
+                          ? 'Nenhum nascimento registrado nos últimos 12 meses.'
+                          : 'Nenhum animal com data de nascimento cadastrada ainda.'
+                      }
+                    />
+                  )}
+                </Bloco>
 
-                <div className="flex flex-col gap-4">
-                  <SectionHeader title="Saúde dos sensores" description="Bateria do rebanho de sensores" />
-                  <Panel>
-                    {dados.sensores.length > 0 ? (
-                      <div className="flex flex-1 items-center gap-4">
-                        <ul className="flex flex-1 flex-col gap-3">
-                          {metricasSensores.map((item) => (
-                            <li key={item.label} className="flex items-center gap-2">
+                <Bloco title="Saúde dos sensores" description="Bateria das coleiras ativas">
+                  {dados.sensores.length > 0 ? (
+                    <div className="flex flex-1 items-center justify-between gap-4">
+                      <ul className="flex flex-col gap-4">
+                        {metricasSensores.map((item) => (
+                          <li key={item.label} className="flex flex-col gap-1">
+                            <span className="flex items-center gap-2 text-[12px] text-white/50">
                               <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
-                              <span className="text-[15px] font-semibold tabular-nums text-white">{item.value}</span>
-                              <span className="text-[12px] text-white/50">{item.label}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        {segmentosBateria.length > 0 ? (
-                          <DonutChart segments={segmentosBateria} centerValue={`${pctBoaBateria}%`} centerLabel="bateria OK" size={96} hideLegend />
-                        ) : (
-                          <span className="w-24 shrink-0 text-center text-[12px] text-white/40">Sem leitura de bateria</span>
-                        )}
-                      </div>
-                    ) : (
-                      <EmptyState text="Nenhum sensor cadastrado ainda." />
-                    )}
-                  </Panel>
-                </div>
+                              {item.label}
+                            </span>
+                            <span className="pl-4 text-[18px] font-semibold leading-none tabular-nums text-white">{item.value}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {segmentosBateria.length > 0 ? (
+                        <DonutChart segments={segmentosBateria} centerValue={`${pctBoaBateria}%`} centerLabel="bateria OK" size={112} hideLegend />
+                      ) : (
+                        <span className="w-28 shrink-0 text-center text-[12px] text-white/40">Sem leitura de bateria</span>
+                      )}
+                    </div>
+                  ) : (
+                    <EmptyState text="Nenhum sensor ativo." />
+                  )}
+                </Bloco>
               </section>
 
-              <section className="flex flex-col gap-4">
-                <SegmentedTabs tabs={TABS} active={abaAtiva} onChange={setAbaAtiva} />
+              <Bloco title="Composição do rebanho" description="Distribuição por raça, lotação dos piquetes, área e idade">
+                <div className="flex flex-col gap-5">
+                  <SegmentedTabs tabs={TABS} active={abaAtiva} onChange={setAbaAtiva} />
 
-                {abaAtiva === 'raca' && (
-                  <Panel>
-                    {animaisPorRaca.length > 0 ? (
-                      <BarChart data={animaisPorRaca} height={200} />
+                  {abaAtiva === 'raca' &&
+                    (animaisPorRaca.length > 0 ? (
+                      <BarChart data={animaisPorRaca} height={220} />
                     ) : (
-                      <EmptyState text="Nenhum animal cadastrado ainda." />
-                    )}
-                  </Panel>
-                )}
+                      <EmptyState text="Nenhum animal ativo." />
+                    ))}
 
-                {abaAtiva === 'lotacao' && (
-                  <Panel>
-                    {lotacaoRanking.length > 0 ? (
+                  {abaAtiva === 'lotacao' &&
+                    (lotacaoRanking.length > 0 ? (
                       <BarChart
                         data={lotacaoRanking}
-                        height={200}
+                        height={220}
                         horizontal
                         formatTooltip={(item) => `${item.atual}/${item.capacidade} animais (${item.value}%)`}
                       />
                     ) : (
                       <EmptyState text="Nenhum piquete com capacidade definida." />
-                    )}
-                  </Panel>
-                )}
+                    ))}
 
-                {abaAtiva === 'area' && (
-                  <Panel>
-                    {dispersaoLotacao.length >= 2 ? (
+                  {abaAtiva === 'area' &&
+                    (dispersaoLotacao.length >= 2 ? (
                       <ScatterChart data={dispersaoLotacao} xLabel="área (ha)" yLabel="animais" height={220} />
                     ) : (
-                      <EmptyState text="Cadastre a área de pelo menos 2 piquetes pra comparar." />
-                    )}
-                  </Panel>
-                )}
+                      <EmptyState text="Cadastre a área de pelo menos 2 piquetes para comparar." />
+                    ))}
 
-                {abaAtiva === 'perfil' && (
-                  <Panel>
-                    {animaisComIdade.length > 0 ? (
-                      <LineAreaChart data={perfilIdade} height={200} />
+                  {abaAtiva === 'perfil' &&
+                    (animaisComIdade.length > 0 ? (
+                      <LineAreaChart data={perfilIdade} height={220} />
                     ) : (
                       <EmptyState text="Nenhum animal com idade cadastrada." />
-                    )}
-                  </Panel>
-                )}
-              </section>
-
-              <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-                <div className="flex flex-col gap-4 lg:col-span-2">
-                  <SectionHeader
-                    title="Alertas recentes"
-                    description="Últimos eventos do rebanho e dos equipamentos"
-                    action={alertas.length > alertasRecentes.length ? 'Ver tudo' : null}
-                    actionHref="/alerts"
-                  />
-                  <Panel>
-                    {loading && <p className="text-[14px] text-white/40">Carregando...</p>}
-                    {error && <p className="text-[14px] text-red-400">{error}</p>}
-                    {!loading && !error && (
-                      alertasRecentes.length === 0 ? (
-                        <EmptyState text="Nenhum alerta no momento." />
-                      ) : (
-                        <AlertsTable alertas={alertasRecentes} />
-                      )
-                    )}
-                  </Panel>
+                    ))}
                 </div>
+              </Bloco>
 
-                <div className="flex flex-col gap-4">
-                  <SectionHeader title="Visão dos piquetes" description="Ocupação, bateria e capacidade cadastrada" />
-                  <Panel>
-                    {dados.piquetes.length > 0 ? (
-                      <div className="flex flex-1 items-center justify-between gap-2">
-                        <RadialStat value={lotacaoMedia} label="Ocupação média" color="#CCED6B" />
-                        <RadialStat value={pctBoaBateria} label="Bateria OK" color={SEVERITY_COLOR.good} />
-                        <RadialStat value={pctPiquetesComCapacidade} label="Capacidade cadastrada" color="#6BAF65" />
-                      </div>
+              <section className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-5">
+                <Bloco
+                  className="lg:col-span-2"
+                  title="Alertas recentes"
+                  description="Últimos eventos do rebanho e dos equipamentos"
+                  action={alertas.length > alertasRecentes.length ? 'Ver tudo' : null}
+                  actionHref="/alerts"
+                >
+                  {loading && <p className="text-[14px] text-white/40">Carregando...</p>}
+                  {error && <p className="text-[14px] text-red-400">{error}</p>}
+                  {!loading &&
+                    !error &&
+                    (alertasRecentes.length === 0 ? (
+                      <EmptyState text="Nenhum alerta no momento." />
                     ) : (
-                      <EmptyState text="Nenhum piquete cadastrado ainda." />
-                    )}
-                  </Panel>
-                </div>
+                      <AlertsTable alertas={alertasRecentes} />
+                    ))}
+                </Bloco>
+
+                <Bloco title="Visão dos piquetes" description="Ocupação, bateria e capacidade cadastrada">
+                  {dados.piquetes.length > 0 ? (
+                    <div className="grid flex-1 grid-cols-3 items-start gap-2">
+                      <RadialStat value={lotacaoMedia} label="Ocupação média" color="#CCED6B" />
+                      <RadialStat value={pctBoaBateria} label="Bateria OK" color={SEVERITY_COLOR.good} />
+                      <RadialStat value={pctPiquetesComCapacidade} label="Capacidade cadastrada" color="#6BAF65" />
+                    </div>
+                  ) : (
+                    <EmptyState text="Nenhum piquete ativo." />
+                  )}
+                </Bloco>
               </section>
             </>
           )}
@@ -368,8 +358,25 @@ export default function HomePage() {
   );
 }
 
+// Bloco padrão do dashboard: cabeçalho de seção fora do card + painel com o conteúdo. Todos os
+// blocos usam o mesmo espaçamento cabeçalho/painel, então a grade fica alinhada entre as linhas.
+function Bloco({ title, description, action, actionHref, className = '', children }) {
+  return (
+    <div className={`flex flex-col gap-3 ${className}`}>
+      <SectionHeader title={title} description={description} action={action} actionHref={actionHref} />
+      <Panel>{children}</Panel>
+    </div>
+  );
+}
+
+// Altura mínima próxima à dos gráficos, pra trocar de aba ou carregar sem dados não pular o layout
 function EmptyState({ text }) {
   return (
-    <div className="flex flex-1 items-center justify-center py-8 text-center text-[13px] text-white/40">{text}</div>
+    <div className="flex min-h-[180px] flex-1 flex-col items-center justify-center gap-3 text-center">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-white/40">
+        <BarsIcon className="h-4 w-4" />
+      </span>
+      <p className="max-w-[260px] text-[13px] text-white/40">{text}</p>
+    </div>
   );
 }

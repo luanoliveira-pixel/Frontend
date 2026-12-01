@@ -34,3 +34,9 @@
   --radius-lg: 20px; /* cards, painéis, containers de conteúdo, dropdowns, tooltips */
   --radius-xl: 28px; /* modais e janelas flutuantes */
 }
+
+/* A folha de detalhe (DetailSheet) sobe o raio do topo sobre a mídia; os controles inferiores
+   do Leaflet (atribuição, legenda) sobem junto pra não ficarem escondidos sob ela. */
+.detail-media .leaflet-bottom {
+  bottom: var(--radius-lg);
+}

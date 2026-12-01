@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import SituacaoLista from '../situacao/SituacaoLista';
 import PiqueteCard from './PiqueteCard';
 
-export default function PiquetesListSection({ piquetes, selectedId, onSelect, searchOpen, search, onSearchChange }) {
+export default function PiquetesListSection({ lista, piquetes, selectedId, onSelect, searchOpen, search, onSearchChange }) {
   return (
     <div className="flex flex-col gap-4 px-6 py-6">
       {searchOpen ? (
@@ -25,17 +26,17 @@ export default function PiquetesListSection({ piquetes, selectedId, onSelect, se
         </div>
       )}
 
-      <div className="flex flex-col gap-4">
-        {piquetes.length === 0 && <p className="text-[14px] text-white/40">Nenhum piquete encontrado.</p>}
-        {piquetes.map((piquete) => (
-          <PiqueteCard
-            key={piquete.id}
-            piquete={piquete}
-            active={piquete.id === selectedId}
-            onClick={() => onSelect(piquete.id)}
-          />
-        ))}
-      </div>
+      <SituacaoLista
+        lista={lista}
+        itens={piquetes}
+        entidade="Piquete"
+        className="gap-4"
+        vazio={{ ativo: 'Nenhum piquete ativo.', inativo: 'Nenhum piquete arquivado.' }}
+        renderAtivo={(piquete) => (
+          <PiqueteCard key={piquete.id} piquete={piquete} active={piquete.id === selectedId} onClick={() => onSelect(piquete.id)} />
+        )}
+        descreverArquivado={(piquete) => ({ titulo: piquete.nome, subtitulo: piquete.areaHectares != null ? `${piquete.areaHectares} ha` : null })}
+      />
     </div>
   );
 }

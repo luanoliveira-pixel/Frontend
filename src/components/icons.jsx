@@ -1,11 +1,12 @@
 import {
+  Archive,
+  ArchiveRestore,
   Search,
   Bell,
   Menu,
   ChevronLeft,
   Wifi,
   Pencil,
-  Trash2,
   Home,
   MapPin,
   BatteryMedium,
@@ -44,8 +45,12 @@ export function EditIcon({ className = 'h-4 w-4' }) {
   return <Pencil className={className} strokeWidth={STROKE} />;
 }
 
-export function TrashIcon({ className = 'h-4 w-4' }) {
-  return <Trash2 className={className} strokeWidth={STROKE} />;
+export function ArchiveIcon({ className = 'h-4 w-4' }) {
+  return <Archive className={className} strokeWidth={STROKE} />;
+}
+
+export function RestoreIcon({ className = 'h-4 w-4' }) {
+  return <ArchiveRestore className={className} strokeWidth={STROKE} />;
 }
 
 export function HomeIcon({ className = 'h-4 w-4' }) {

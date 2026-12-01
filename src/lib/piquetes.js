@@ -1,19 +1,14 @@
 import { apiFetch } from './api';
 
 // Lista paginada (GET /piquetes traz no máximo 100 por página); 100 cobre a UI atual,
-// que ainda não tem paginação.
-//
-// GET /piquetes não filtra por situacao (devolve inativos também — o DELETE do backend é soft,
-// só muda a situacao pra preservar histórico de vínculos). Sem esse filtro aqui, um piquete
-// "excluído" reaparecia na lista a cada F5.
+// que ainda não tem paginação. situacao ('ativo' | 'inativo') filtra no backend; sem ela
+// vêm os dois.
 //
 // mapVariant é só decorativo (índice do contorno do MapPlaceholder, ver esse componente) —
 // não existe no backend, atribuído aqui pela posição na lista.
-export async function listarPiquetes() {
-  const pagina = await apiFetch('/piquetes', { params: { page: 0, size: 100 } });
-  return pagina.content
-    .filter((piquete) => piquete.situacao !== 'inativo')
-    .map((piquete, index) => ({ ...piquete, mapVariant: index }));
+export async function listarPiquetes({ situacao } = {}) {
+  const pagina = await apiFetch('/piquetes', { params: { page: 0, size: 100, situacao } });
+  return pagina.content.map((piquete, index) => ({ ...piquete, mapVariant: index }));
 }
 
 export async function buscarPiquete(id) {
@@ -54,7 +49,13 @@ export async function atualizarPiquete(id, { nome, descricao, areaHectares, capa
   });
 }
 
-// soft delete no backend (situacao -> inativo); o piquete continua existindo pro histórico.
+// Arquivar = soft delete no backend (situacao -> inativo); o piquete continua existindo pro
+// histórico e volta com reativarPiquete.
 export async function deletarPiquete(id) {
   return apiFetch(`/piquetes/${id}`, { method: 'DELETE' });
+}
+
+// Reativação é o PUT com o registro completo (poligono incluso) e situacao 'ativo'.
+export async function reativarPiquete(piquete) {
+  return atualizarPiquete(piquete.id, { ...piquete, situacao: 'ativo' });
 }

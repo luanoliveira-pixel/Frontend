@@ -8,9 +8,9 @@ import { idadeEmAnos, buscarPiqueteIdDoAnimal, deletarAnimal } from '../../lib/a
 import { buscarPiquete } from '../../lib/piquetes';
 import { PiqueteIcon } from '../icons';
 
-export default function AnimalDetailPanel({ animal, onDeleted }) {
+export default function AnimalDetailPanel({ animal, onArchived }) {
   const [piqueteNome, setPiqueteNome] = useState(undefined);
-  const [excluindo, setExcluindo] = useState(false);
+  const [arquivando, setArquivando] = useState(false);
   const [erro, setErro] = useState('');
 
   useEffect(() => {
@@ -21,16 +21,19 @@ export default function AnimalDetailPanel({ animal, onDeleted }) {
       .catch(() => setPiqueteNome(null));
   }, [animal.id]);
 
-  async function handleExcluir() {
-    if (!window.confirm(`Excluir o animal "${animal.nome || animal.brinco}"?`)) return;
+  async function handleArquivar() {
+    const confirmado = window.confirm(
+      `Arquivar o animal "${animal.nome || animal.brinco}"?\n\nEle sai da lista de ativos e vai para Arquivados, de onde pode ser reativado a qualquer momento.`
+    );
+    if (!confirmado) return;
     setErro('');
-    setExcluindo(true);
+    setArquivando(true);
     try {
       await deletarAnimal(animal.id);
-      onDeleted?.(animal.id);
+      onArchived?.(animal);
     } catch (err) {
-      setErro(err.message);
-      setExcluindo(false);
+      setErro(`Não foi possível arquivar: ${err.message}`);
+      setArquivando(false);
     }
   }
 
@@ -52,8 +55,8 @@ export default function AnimalDetailPanel({ animal, onDeleted }) {
     <DetailSheet
       media={<MapPlaceholder variant={Number(animal.id)} className="h-full w-full" />}
       editHref={`/animais/editar?id=${animal.id}`}
-      onDelete={handleExcluir}
-      deleting={excluindo}
+      onArchive={handleArquivar}
+      archiving={arquivando}
       title={animal.nome || animal.brinco}
       subtitle={animal.nome ? `Brinco ${animal.brinco}` : null}
       error={erro}

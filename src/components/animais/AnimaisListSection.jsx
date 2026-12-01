@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import SituacaoLista from '../situacao/SituacaoLista';
 import AnimalCard from './AnimalCard';
 
-export default function AnimaisListSection({ animais, selectedId, onSelect, searchOpen, search, onSearchChange }) {
+export default function AnimaisListSection({ lista, animais, selectedId, onSelect, searchOpen, search, onSearchChange }) {
   return (
     <div className="flex flex-col gap-4 px-6 py-6">
       {searchOpen ? (
@@ -25,17 +26,17 @@ export default function AnimaisListSection({ animais, selectedId, onSelect, sear
         </div>
       )}
 
-      <div className="flex flex-col gap-3">
-        {animais.length === 0 && <p className="text-[14px] text-white/40">Nenhum animal encontrado.</p>}
-        {animais.map((animal) => (
-          <AnimalCard
-            key={animal.id}
-            animal={animal}
-            active={animal.id === selectedId}
-            onClick={() => onSelect(animal.id)}
-          />
-        ))}
-      </div>
+      <SituacaoLista
+        lista={lista}
+        itens={animais}
+        entidade="Animal"
+        className="gap-3"
+        vazio={{ ativo: 'Nenhum animal ativo.', inativo: 'Nenhum animal arquivado.' }}
+        renderAtivo={(animal) => (
+          <AnimalCard key={animal.id} animal={animal} active={animal.id === selectedId} onClick={() => onSelect(animal.id)} />
+        )}
+        descreverArquivado={(animal) => ({ titulo: animal.nome || animal.brinco, subtitulo: animal.nome ? `Brinco ${animal.brinco}` : null })}
+      />
     </div>
   );
 }

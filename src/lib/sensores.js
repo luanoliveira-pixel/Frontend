@@ -15,18 +15,20 @@ export function tipoLabel(tipo) {
 }
 
 // Lista paginada (GET /sensores traz no máximo 100 por página); 100 cobre a UI atual,
-// que ainda não tem paginação.
-//
-// GET /sensores não filtra por situacao (devolve inativos também — o DELETE do backend é soft,
-// só muda a situacao pra preservar histórico de leituras/vínculos). Sem esse filtro aqui, um
-// sensor "excluído" reaparecia na lista a cada F5.
-export async function listarSensores() {
-  const pagina = await apiFetch('/sensores', { params: { page: 0, size: 100 } });
-  return pagina.content.filter((sensor) => sensor.situacao !== 'inativo');
+// que ainda não tem paginação. situacao ('ativo' | 'inativo') filtra no backend; sem ela
+// vêm os dois.
+export async function listarSensores({ situacao } = {}) {
+  const pagina = await apiFetch('/sensores', { params: { page: 0, size: 100, situacao } });
+  return pagina.content;
 }
 
 export async function buscarSensor(id) {
   return apiFetch(`/sensores/${id}`);
+}
+
+// Campo numérico opcional do formulário: vazio/ausente vira null, o resto vira número.
+function numeroOuNull(valor) {
+  return valor === '' || valor === null || valor === undefined ? null : Number(valor);
 }
 
 // enderecoMac é o único campo obrigatório no backend (SensorRequest).
@@ -35,9 +37,9 @@ export async function criarSensor({ enderecoMac, tipo, descricao, nivelBateria }
     method: 'POST',
     body: {
       enderecoMac,
-      tipo: tipo === '' || tipo == null ? null : Number(tipo),
+      tipo: numeroOuNull(tipo),
       descricao: descricao || null,
-      nivelBateria: nivelBateria === '' || nivelBateria == null ? null : Number(nivelBateria),
+      nivelBateria: numeroOuNull(nivelBateria),
     },
   });
 }
@@ -48,15 +50,21 @@ export async function atualizarSensor(id, { enderecoMac, tipo, descricao, nivelB
     method: 'PUT',
     body: {
       enderecoMac,
-      tipo: tipo === '' || tipo == null ? null : Number(tipo),
+      tipo: numeroOuNull(tipo),
       descricao: descricao || null,
-      nivelBateria: nivelBateria === '' || nivelBateria == null ? null : Number(nivelBateria),
+      nivelBateria: numeroOuNull(nivelBateria),
       situacao: situacao || null,
     },
   });
 }
 
-// soft delete no backend (situacao -> inativo); o sensor continua existindo pro histórico.
+// Arquivar = soft delete no backend (situacao -> inativo); o sensor continua existindo pro
+// histórico e volta com reativarSensor.
 export async function deletarSensor(id) {
   return apiFetch(`/sensores/${id}`, { method: 'DELETE' });
+}
+
+// Reativação é o PUT com o registro completo e situacao 'ativo' (não há rota própria).
+export async function reativarSensor(sensor) {
+  return atualizarSensor(sensor.id, { ...sensor, situacao: 'ativo' });
 }

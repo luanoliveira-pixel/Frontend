@@ -21,7 +21,7 @@ export default function NovoAnimalPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    listarPiquetes()
+    listarPiquetes({ situacao: 'ativo' })
       .then(setPiquetes)
       .catch(() => setPiquetes([]));
   }, []);
